@@ -14,7 +14,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   try {
     const { values } = parseArgs({
       args: at === -1 ? [...argv] : argv.slice(0, at),
-      options: { help: { type: 'boolean', short: 'h' } },
+      options: { help: { type: 'boolean' } },
       strict: true,
     });
     if (values.help) {
@@ -58,7 +58,7 @@ function help(): string {
     ]),
     '',
     'Options:',
-    '  -h, --help  Show this help',
+    '  --help  Show this help',
     '',
     'The human text may change in any version; scripts should use --json.',
     '',

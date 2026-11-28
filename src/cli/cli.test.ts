@@ -2,15 +2,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { runSourceCli } from '../../test/support/run-cli.ts';
 
-for (const flag of ['--help', '-h']) {
-  test(`${flag} prints the usage on stdout and exits 0`, () => {
-    const run = runSourceCli([flag]);
+test('--help prints the usage on stdout and exits 0', () => {
+  const run = runSourceCli(['--help']);
 
-    assert.equal(run.stderr, '');
-    assert.equal(run.status, 0);
-    assert.match(run.stdout, /^Usage: issue-triage-assistant <command> \[options\]\n/);
-  });
-}
+  assert.equal(run.stderr, '');
+  assert.equal(run.status, 0);
+  assert.match(run.stdout, /^Usage: issue-triage-assistant <command> \[options\]\n/);
+});
 
 test('--help says that the human text may change and scripts should use --json', () => {
   const run = runSourceCli(['--help']);
