@@ -777,7 +777,7 @@ Markdown generated from the results file, in `docs/eval/` beside it, linked from
 ### Publishing and CI
 
 - **CI runs everything on Ubuntu, macOS and Windows on every push,** caching the models' directory on each platform. It assumes a public repository, where standard runners are free.
-- **The package goes to the public npm registry** (not GitHub Packages, which needs a token even to install), from CI on a `v*` tag, with npm trusted publishing, so no npm token is stored, and with provenance. Versions are 0.x. The workflow fires on `v*` tags only, never on `demo-index-*`. The first publish and the npm account are the human's.
+- **The package goes to the public npm registry** (not GitHub Packages, which needs a token even to install), from CI on a `v*` tag, as the tarball `pnpm pack` builds (§ Runtime, package and platforms), with npm trusted publishing, so no npm token is stored, and with provenance. Versions are 0.x. The workflow fires on `v*` tags only, never on `demo-index-*`. The first publish and the npm account are the human's.
 - **The repository is public before the ticket that scaffolds the project** (a human task, [Make the repository public](https://github.com/jmbaquerosanchez/issue-triage-assistant/issues/35)): the anonymous demo download, the removal form, provenance, free CI on three platforms and protecting `main` all need it.
 
 ## Testing Decisions
@@ -796,7 +796,7 @@ Markdown generated from the results file, in `docs/eval/` beside it, linked from
 - **Models, fake in process:** an embedder by term hashing and a reranker by term overlap, deterministic, with no download and no float noise across platforms. Fakes are injected in process only: the published binary cannot select them. The caches are decorators over any adapter, so tests count the fake's calls.
 - **Real models** run only in the CI guard and in the end-to-end tests, whose fixture is designed with wide margins so ranks do not depend on the platform. Voyage has no CI test.
 - **SQLite has no port** and is real everywhere, on temporary files.
-- **The environment:** tests call `openWorkspace` with doubles; end-to-end tests set `ISSUE_TRIAGE_ASSISTANT_HOME` to a temporary directory per test, `ISSUE_TRIAGE_ASSISTANT_GITHUB_URL`, and the two demo index variables.
+- **The environment:** tests call `openWorkspace` with doubles; end-to-end tests set `ISSUE_TRIAGE_ASSISTANT_HOME` to a temporary directory per test, `ISSUE_TRIAGE_ASSISTANT_GITHUB_URL`, and the two demo index variables. The tests of the bin's version check set `FAKE_NODE_VERSION`, which only `test/support/fake-node-version.ts` reads: they preload it with `--import`, through `NODE_OPTIONS` for the packed package, and it fakes `process.versions.node`. The bin never reads the variable, so the published binary cannot select the fake.
 
 ### The synthetic repository
 
@@ -912,7 +912,7 @@ Also out of phase 1:
 | Publishing and CI | [Phase 1 demo mode](https://github.com/jmbaquerosanchez/issue-triage-assistant/issues/15), [Runtime, package manager and repository license](https://github.com/jmbaquerosanchez/issue-triage-assistant/issues/10), [Retrieval stack: store, embedding model and reranker](https://github.com/jmbaquerosanchez/issue-triage-assistant/issues/12), [Phase 1 modules and seams](https://github.com/jmbaquerosanchez/issue-triage-assistant/issues/27) |
 | Testing Decisions | [Phase 1 modules and seams](https://github.com/jmbaquerosanchez/issue-triage-assistant/issues/27), [Duplicate eval strategy](https://github.com/jmbaquerosanchez/issue-triage-assistant/issues/14), [Incremental ingestion](https://github.com/jmbaquerosanchez/issue-triage-assistant/issues/32), [Phase 1 demo mode](https://github.com/jmbaquerosanchez/issue-triage-assistant/issues/15), [Retrieval stack: store, embedding model and reranker](https://github.com/jmbaquerosanchez/issue-triage-assistant/issues/12), [Searching a live index built for an older default configuration](https://github.com/jmbaquerosanchez/issue-triage-assistant/issues/45) |
 
-- **Left to the ticket that scaffolds the project:** § Verification of `docs/agents/flow.md` and copying § Test seams there; `tsconfig` with `erasableSyntaxOnly` and `rewriteRelativeImportExtensions`; the lint tool and its rule against importing a module's internals; pnpm with `allowBuilds`, `packageManager` and `minimumReleaseAge`, whose value it picks; the Node check in the `bin`'s entry file and `parseArgs`; the CI matrix on three platforms with the models' cache path; the npm publishing workflow on `v*` tags.
+- **Left to the ticket that scaffolds the project:** § Verification of `docs/agents/flow.md` and copying § Test seams there; `tsconfig` with `erasableSyntaxOnly` and `rewriteRelativeImportExtensions`; the lint tool and its rule against importing a module's internals; pnpm with `allowBuilds`, `packageManager` and `minimumReleaseAge`, whose value it picks; the Node check in the `bin`'s entry file and `parseArgs`; the CI matrix on three platforms with the models' cache path. The npm publishing workflow on `v*` tags is a ticket of its own, [Publish to npm from CI with provenance](https://github.com/jmbaquerosanchez/issue-triage-assistant/issues/80): it cannot be checked until the first publish, which is the human's.
 - **Cost, estimated on the author's laptop (i7-1255U) for godot:**
 
 | Item | Cost |
