@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, type SpawnOptions } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,21 +12,23 @@ export interface CliRun {
 export interface CliOptions {
   /** The Node version the bin sees instead of the real one, to test its version check. */
   nodeVersion?: string;
+  /** Variables set over the test's environment, or removed from it when `undefined`. */
+  env?: Record<string, string | undefined>;
 }
 
 const sourceBin = fileURLToPath(new URL('../../src/bin.ts', import.meta.url));
 const packedTarball = fileURLToPath(new URL('../../.pack/issue-triage-assistant.tgz', import.meta.url));
 const fakeNodeVersion = new URL('./fake-node-version.ts', import.meta.url).href;
 
-/** Runs the bin from the .ts sources, as a clone runs it with no build. */
-export function runSourceCli(args: readonly string[], options: CliOptions = {}): CliRun {
+/**
+ * Runs the bin from the .ts sources, as a clone runs it with no build. It runs
+ * asynchronously, so a fake GitHub in the test's process can answer it.
+ */
+export function runSourceCli(args: readonly string[], options: CliOptions = {}): Promise<CliRun> {
   const preload = options.nodeVersion === undefined ? [] : ['--import', fakeNodeVersion];
-  const result = spawnSync(process.execPath, [...preload, sourceBin, ...args], {
-    encoding: 'utf8',
-    env: { ...process.env, ...fakeNodeVersionEnv(options) },
+  return run(process.execPath, [...preload, sourceBin, ...args], {
+    env: environment(process.env, { ...fakeNodeVersionEnv(options), ...options.env }),
   });
-  if (result.error) throw result.error;
-  return { status: result.status, stdout: result.stdout, stderr: result.stderr };
 }
 
 /**
@@ -35,32 +37,58 @@ export function runSourceCli(args: readonly string[], options: CliOptions = {}):
  * temporary directory of the test's own, which holds npm's cache and is the
  * working directory, so no install from elsewhere is reused.
  */
-export function runPackedCli(dir: string, args: readonly string[], options: CliOptions = {}): CliRun {
+export function runPackedCli(dir: string, args: readonly string[], options: CliOptions = {}): Promise<CliRun> {
   if (!existsSync(packedTarball)) {
     throw new Error(`${packedTarball} is missing: build and pack the package with pnpm pack:e2e first`);
   }
   const npxArgs = ['--yes', `--package=${packedTarball}`, '--', 'issue-triage-assistant', ...args];
+  // pnpm's variables would reach npm as its own configuration.
+  const inherited = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^npm_/i.test(name)));
   // Through a shell, as a user types it: on Windows npx is a .cmd script, which
   // Node only spawns through one. A single command line, since Node deprecates
   // passing an argument list along with `shell`.
-  const result = spawnSync(['npx', ...npxArgs.map(quoteForShell)].join(' '), {
+  return run(['npx', ...npxArgs.map(quoteForShell)].join(' '), [], {
     shell: true,
     cwd: dir,
-    encoding: 'utf8',
     timeout: 120_000,
-    env: {
-      // pnpm's variables would reach npm as its own configuration.
-      ...Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^npm_/i.test(name))),
+    env: environment(inherited, {
       npm_config_cache: join(dir, 'npm-cache'),
       npm_config_update_notifier: 'false',
       npm_config_fund: 'false',
       npm_config_audit: 'false',
       ...(options.nodeVersion === undefined ? {} : { NODE_OPTIONS: `--import=${fakeNodeVersion}` }),
       ...fakeNodeVersionEnv(options),
-    },
+      ...options.env,
+    }),
   });
-  if (result.error) throw result.error;
-  return { status: result.status, stdout: result.stdout, stderr: result.stderr };
+}
+
+function run(command: string, args: readonly string[], options: SpawnOptions): Promise<CliRun> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, { ...options, stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    child.stdout?.setEncoding('utf8').on('data', (chunk: string) => (stdout += chunk));
+    child.stderr?.setEncoding('utf8').on('data', (chunk: string) => (stderr += chunk));
+    child.on('error', reject);
+    child.on('close', (status) => resolve({ status, stdout, stderr }));
+  });
+}
+
+/**
+ * `base` with `overrides` applied. Windows treats variable names in any case
+ * as the same variable, so an override replaces every spelling of its name.
+ */
+function environment(base: NodeJS.ProcessEnv, overrides: Record<string, string | undefined>): NodeJS.ProcessEnv {
+  const same = (a: string, b: string) => (process.platform === 'win32' ? a.toUpperCase() === b.toUpperCase() : a === b);
+  const result: NodeJS.ProcessEnv = {};
+  for (const [name, value] of Object.entries(base)) {
+    if (!Object.keys(overrides).some((override) => same(override, name))) result[name] = value;
+  }
+  for (const [name, value] of Object.entries(overrides)) {
+    if (value !== undefined) result[name] = value;
+  }
+  return result;
 }
 
 /** The variable that `fake-node-version.ts`, preloaded with `--import`, reads. */
