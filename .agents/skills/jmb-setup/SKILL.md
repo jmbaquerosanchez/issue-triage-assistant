@@ -80,10 +80,10 @@ The hook, [block-dangerous-git.sh](block-dangerous-git.sh), lives in this folder
    gh api repos/{owner}/{repo} --jq '{allow_squash_merge, allow_merge_commit, allow_rebase_merge, delete_branch_on_merge, squash_merge_commit_title, squash_merge_commit_message}'
    ```
 
-   The flow wants them like this: `allow_squash_merge` at `true`; `allow_merge_commit` and `allow_rebase_merge` at `false`, because with another method enabled, picking wrong in the dropdown is enough to put into `main` commits that have not passed CI; `delete_branch_on_merge` at `true`; and the squash with title `COMMIT_OR_PR_TITLE` and body `COMMIT_MESSAGES`, which makes the commit message the record that stays. If everything matches, there is nothing to apply. If not, show in a table what differs, with the current value and the flow's, ask for confirmation and, with it:
+   The flow wants them like this: `allow_squash_merge` at `true`; `allow_merge_commit` and `allow_rebase_merge` at `false`, because with another method enabled, picking wrong in the dropdown is enough to put into `main` commits that have not passed CI; `delete_branch_on_merge` at `true`; and the squash with title `PR_TITLE`, so that the subject has the same form however many commits the branch has, and body `COMMIT_MESSAGES`, which makes the commit message the record that stays. If everything matches, there is nothing to apply. If not, show in a table what differs, with the current value and the flow's, ask for confirmation and, with it:
 
    ```bash
-   gh api -X PATCH repos/{owner}/{repo} -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false -F delete_branch_on_merge=true -f squash_merge_commit_title=COMMIT_OR_PR_TITLE -f squash_merge_commit_message=COMMIT_MESSAGES
+   gh api -X PATCH repos/{owner}/{repo} -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false -F delete_branch_on_merge=true -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=COMMIT_MESSAGES
    ```
 
    Done when a fresh read gives the flow's values, or the human has said no.

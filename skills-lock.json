@@ -1,166 +1,166 @@
 {
-  "version": 2,
   "skills": {
     "jmb-code-review": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "51f69703ec7f82a6ec1ca102c4ce9e3cf3f8d413",
-      "sourceType": "github",
+      "computedHash": "f77619fbe0b83c5fe65b0159cc59c129fe6877e3bf1a0dfd7e82dd906b83f355",
       "skillPath": "skills/jmb-code-review/SKILL.md",
-      "computedHash": "f77619fbe0b83c5fe65b0159cc59c129fe6877e3bf1a0dfd7e82dd906b83f355"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-codebase-design": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "51f69703ec7f82a6ec1ca102c4ce9e3cf3f8d413",
-      "sourceType": "github",
+      "computedHash": "44d4cde85778d8f3e630dd5947c668212394f1d14601d456bdcc99a0990a5e1c",
       "skillPath": "skills/jmb-codebase-design/SKILL.md",
-      "computedHash": "44d4cde85778d8f3e630dd5947c668212394f1d14601d456bdcc99a0990a5e1c"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-domain-modeling": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "f60c8c7e1bf449467055cc42dbf4c9581789184a",
-      "sourceType": "github",
+      "computedHash": "0c33fcdd805936059d0d516c3b9addb0924038d464d4ef69dccb39e369fdb9f9",
       "skillPath": "skills/jmb-domain-modeling/SKILL.md",
-      "computedHash": "0c33fcdd805936059d0d516c3b9addb0924038d464d4ef69dccb39e369fdb9f9"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-grill-with-docs": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "f60c8c7e1bf449467055cc42dbf4c9581789184a",
-      "sourceType": "github",
+      "computedHash": "fcbc87e563dfcf15607665f4681396ef852ca26c3596d2b673ef7929867c642d",
       "skillPath": "skills/jmb-grill-with-docs/SKILL.md",
-      "computedHash": "fcbc87e563dfcf15607665f4681396ef852ca26c3596d2b673ef7929867c642d"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-grilling": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "51f69703ec7f82a6ec1ca102c4ce9e3cf3f8d413",
-      "sourceType": "github",
+      "computedHash": "f449d29c3443ef38b232f3a6835268d3480989c2d2436d281eec13ef5cf8a70f",
       "skillPath": "skills/jmb-grilling/SKILL.md",
-      "computedHash": "f449d29c3443ef38b232f3a6835268d3480989c2d2436d281eec13ef5cf8a70f"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-implement-frontier": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "f60c8c7e1bf449467055cc42dbf4c9581789184a",
-      "sourceType": "github",
+      "computedHash": "8a666b797c65540da3ece396a61a41dbf53e1e205f0a99dd05615585a6cd00c7",
       "skillPath": "skills/jmb-implement-frontier/SKILL.md",
-      "computedHash": "8a666b797c65540da3ece396a61a41dbf53e1e205f0a99dd05615585a6cd00c7"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-implement-ticket": {
-      "source": "jmbaquerosanchez/skills",
-      "commit": "440f38e8c09e59de5f0713e0e0edb132810fcd54",
-      "sourceType": "github",
+      "commit": "626d05c3aebdaf61e7883aeb9f2e1b6861e04392",
+      "computedHash": "67f28bf0c3f5cd5f11d63329761a9917898e4511d9e8cb6c197bd03e7d884773",
       "skillPath": "skills/jmb-implement-ticket/SKILL.md",
-      "computedHash": "bc96dc3dfdf31bff8ae54718c9133a566b0d2d10c5c5ffcfb9129cbfebb2bf20"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-improve-codebase-architecture": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "51f69703ec7f82a6ec1ca102c4ce9e3cf3f8d413",
-      "sourceType": "github",
+      "computedHash": "9fcf544f5dfafd9f164e8cd313826bb34e98f0c3a68ef584cc0f90b4bd465903",
       "skillPath": "skills/jmb-improve-codebase-architecture/SKILL.md",
-      "computedHash": "9fcf544f5dfafd9f164e8cd313826bb34e98f0c3a68ef584cc0f90b4bd465903"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-prototype": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "f60c8c7e1bf449467055cc42dbf4c9581789184a",
-      "sourceType": "github",
+      "computedHash": "92f62f17f732115810ba218eb6a52723661bc22da6fd78b5f3a3e23222bc9e4f",
       "skillPath": "skills/jmb-prototype/SKILL.md",
-      "computedHash": "92f62f17f732115810ba218eb6a52723661bc22da6fd78b5f3a3e23222bc9e4f"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-research": {
-      "source": "jmbaquerosanchez/skills",
-      "commit": "51f69703ec7f82a6ec1ca102c4ce9e3cf3f8d413",
-      "sourceType": "github",
+      "commit": "626d05c3aebdaf61e7883aeb9f2e1b6861e04392",
+      "computedHash": "bff06ac604e50410e839ceb77bad6dbf07e0e642832e4c3cc65a34c969d1884c",
       "skillPath": "skills/jmb-research/SKILL.md",
-      "computedHash": "2be4725dc42f2242406ee219346ca1da7ed87c10e61fb34b44bdf4e643f296f3"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-resolving-merge-conflicts": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "f60c8c7e1bf449467055cc42dbf4c9581789184a",
-      "sourceType": "github",
+      "computedHash": "aa91c8cc0ac7d57bbfc8da02eb982fbf71ebf22cf4b113b010af1a68714b69d1",
       "skillPath": "skills/jmb-resolving-merge-conflicts/SKILL.md",
-      "computedHash": "aa91c8cc0ac7d57bbfc8da02eb982fbf71ebf22cf4b113b010af1a68714b69d1"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-retro": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "f60c8c7e1bf449467055cc42dbf4c9581789184a",
-      "sourceType": "github",
+      "computedHash": "376e3d14e39ef06ca23e3172cee290ef28c3bf01513d84767c03d745fb62f78a",
       "skillPath": "skills/jmb-retro/SKILL.md",
-      "computedHash": "376e3d14e39ef06ca23e3172cee290ef28c3bf01513d84767c03d745fb62f78a"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-review-pr": {
-      "source": "jmbaquerosanchez/skills",
-      "commit": "440f38e8c09e59de5f0713e0e0edb132810fcd54",
-      "sourceType": "github",
+      "commit": "626d05c3aebdaf61e7883aeb9f2e1b6861e04392",
+      "computedHash": "925de9a41cf142f48a5a138bcd054b779b34c50a13b9aa921e592c54234827b6",
       "skillPath": "skills/jmb-review-pr/SKILL.md",
-      "computedHash": "8975b619f9737df565adb2c293044930a86a05ecd0eed8fd5a788c4fb3926fe3"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-setup": {
-      "source": "jmbaquerosanchez/skills",
-      "commit": "440f38e8c09e59de5f0713e0e0edb132810fcd54",
-      "sourceType": "github",
+      "commit": "626d05c3aebdaf61e7883aeb9f2e1b6861e04392",
+      "computedHash": "7ba622618cfbf9df35290ac4b11418efedcb005efe1a7a75cb07b3a850020a44",
       "skillPath": "skills/jmb-setup/SKILL.md",
-      "computedHash": "65f040e64df0e201d1c8080a56e8a9799f5ffc2b7402da35ff4df37ffce32b88"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-sync": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "440f38e8c09e59de5f0713e0e0edb132810fcd54",
-      "sourceType": "github",
+      "computedHash": "91a578ee19de31a5b4ca1048751911c4649e9c03bbe6f90a9c0be0eb685237ec",
       "skillPath": "skills/jmb-sync/SKILL.md",
-      "computedHash": "91a578ee19de31a5b4ca1048751911c4649e9c03bbe6f90a9c0be0eb685237ec"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-tdd": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "f60c8c7e1bf449467055cc42dbf4c9581789184a",
-      "sourceType": "github",
+      "computedHash": "640ee8b8f40c98e51e997dd23716913a4ff1c2f94121d57b0ab7a4731d2a7881",
       "skillPath": "skills/jmb-tdd/SKILL.md",
-      "computedHash": "640ee8b8f40c98e51e997dd23716913a4ff1c2f94121d57b0ab7a4731d2a7881"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-to-questionnaire": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "f60c8c7e1bf449467055cc42dbf4c9581789184a",
-      "sourceType": "github",
+      "computedHash": "b9ac00a0713ebd6513403b8c6b204d2d6b2abe067c6f69b5ada1c31cdd8c276c",
       "skillPath": "skills/jmb-to-questionnaire/SKILL.md",
-      "computedHash": "b9ac00a0713ebd6513403b8c6b204d2d6b2abe067c6f69b5ada1c31cdd8c276c"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-to-spec": {
-      "source": "jmbaquerosanchez/skills",
-      "commit": "440f38e8c09e59de5f0713e0e0edb132810fcd54",
-      "sourceType": "github",
+      "commit": "626d05c3aebdaf61e7883aeb9f2e1b6861e04392",
+      "computedHash": "4cfc48141f2e9a18298778dc611eda5310f5f442767e8ec9ba2292aa2c489a8d",
       "skillPath": "skills/jmb-to-spec/SKILL.md",
-      "computedHash": "5e86fa3dc1fe817c6ca6ab5d2e9c03f76f44fcfa4214a48ce1efcb991e6d8ccd"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-to-tickets": {
-      "source": "jmbaquerosanchez/skills",
-      "commit": "f60c8c7e1bf449467055cc42dbf4c9581789184a",
-      "sourceType": "github",
+      "commit": "626d05c3aebdaf61e7883aeb9f2e1b6861e04392",
+      "computedHash": "a95475df2aa811587d0c7a4de13e5af49623e8684c1d39b2c9705196bbb44990",
       "skillPath": "skills/jmb-to-tickets/SKILL.md",
-      "computedHash": "ccc726d94acecb0a1b400b284349c9e3846aeea6a1d6d16f351d1dccebe55ce8"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-triage": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "f60c8c7e1bf449467055cc42dbf4c9581789184a",
-      "sourceType": "github",
+      "computedHash": "365797596a487775dcc46568b0df29614df70a6d94798096ac476272ed32fb80",
       "skillPath": "skills/jmb-triage/SKILL.md",
-      "computedHash": "365797596a487775dcc46568b0df29614df70a6d94798096ac476272ed32fb80"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-wayfinder": {
-      "source": "jmbaquerosanchez/skills",
-      "commit": "440f38e8c09e59de5f0713e0e0edb132810fcd54",
-      "sourceType": "github",
+      "commit": "626d05c3aebdaf61e7883aeb9f2e1b6861e04392",
+      "computedHash": "6c0177e77465003dba1a603f8fff4d6326bf41a1218792566df3a9a5cbfb6faf",
       "skillPath": "skills/jmb-wayfinder/SKILL.md",
-      "computedHash": "4129bcf2cf21cffd7d4b249a215e299c5a43714287686593f54afc7518f58b7a"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-wizard": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "f60c8c7e1bf449467055cc42dbf4c9581789184a",
-      "sourceType": "github",
+      "computedHash": "715a201add558942f772ac162b7bec606cb5721ca9445531fda8a5f970bbe7c5",
       "skillPath": "skills/jmb-wizard/SKILL.md",
-      "computedHash": "715a201add558942f772ac162b7bec606cb5721ca9445531fda8a5f970bbe7c5"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     },
     "jmb-writing-for-agents": {
-      "source": "jmbaquerosanchez/skills",
       "commit": "f60c8c7e1bf449467055cc42dbf4c9581789184a",
-      "sourceType": "github",
+      "computedHash": "cceac550f0ddd892d66c249ad414eb48fa6df6fbebb8d97b2a035da0e4cc8968",
       "skillPath": "skills/jmb-writing-for-agents/SKILL.md",
-      "computedHash": "cceac550f0ddd892d66c249ad414eb48fa6df6fbebb8d97b2a035da0e4cc8968"
+      "source": "jmbaquerosanchez/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
