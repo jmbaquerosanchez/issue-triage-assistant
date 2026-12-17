@@ -41,14 +41,14 @@ export async function ingest({ repository, history, github }: IngestionSources):
   const snapshotDate = response.date;
   for (;;) {
     const page = parseIssueList(response.data);
-    const changed = page.nodes.filter((node) => !(node.updatedAt === since && boundary.has(node.number)));
-    if (page.hasNextPage && changed.length === 0) {
+    const unfetched = page.nodes.filter((node) => !(node.updatedAt === since && boundary.has(node.number)));
+    if (page.hasNextPage && unfetched.length === 0) {
       throw new GitHubError(
         `more than ${listPageSize} issues of ${repository} share the updatedAt ${since}, which the listing cannot page past`,
       );
     }
-    for (let start = 0; start < changed.length; start += fetchPageSize) {
-      const chunk = changed.slice(start, start + fetchPageSize);
+    for (let start = 0; start < unfetched.length; start += fetchPageSize) {
+      const chunk = unfetched.slice(start, start + fetchPageSize);
       const whole = await github.graphql(fetchIssues, { ids: chunk.map((node) => node.id) });
       history.apply(parseIssues(whole.data, chunk.length));
       for (const node of chunk) fetched.add(node.number);
