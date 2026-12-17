@@ -13,15 +13,15 @@ after(() => {
   rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
 });
 
-test('the packed package, run as npx runs it, prints the usage for --help and exits 0', () => {
-  const run = runPackedCli(dir, ['--help']);
+test('the packed package, run as npx runs it, prints the usage for --help and exits 0', async () => {
+  const run = await runPackedCli(dir, ['--help']);
 
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /^Usage: issue-triage-assistant <command> \[options\]\n/);
 });
 
-test('the packed package on an older Node prints which Node it needs and exits 1', () => {
-  const run = runPackedCli(dir, ['--help'], { nodeVersion: '24.14.0' });
+test('the packed package on an older Node prints which Node it needs and exits 1', async () => {
+  const run = await runPackedCli(dir, ['--help'], { nodeVersion: '24.14.0' });
 
   assert.equal(run.stdout, '');
   assert.equal(run.status, 1);

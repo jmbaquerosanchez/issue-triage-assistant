@@ -1,7 +1,6 @@
 import { parseArgs } from 'node:util';
-import { commands, UsageError } from './commands.ts';
-
-const bin = 'issue-triage-assistant';
+import { bin, UsageError } from './command.ts';
+import { commands } from './commands.ts';
 
 /**
  * Runs the CLI over its arguments, without the node and script paths, and
