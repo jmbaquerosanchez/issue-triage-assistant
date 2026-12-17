@@ -19,14 +19,28 @@ Review of `<branch>` (PR #<pr>, ticket #<n>) against `origin/main`: merge-base `
 
 <Spec axis report>
 
-<summary line: findings per axis and the worst of each axis>
+<summary line: findings per axis and the worst of each axis, leaving out those the fact check marks no defect and saying how many on each axis>
+
+## Fact check
+
+- **<Standards | Spec>: <finding gist>** → <false | before the branch | no defect | unmarked>: <proof or note>
 ```
 
-The first line carries the reviewed head, `<head>`, which the fixes comment cites as `<reviewed head>`. Without a ticket, the parenthesis stays as `(PR #<pr>)`.
+The first line carries the reviewed head, `<head>`, which the fixes comment cites as `<reviewed head>`. Without a ticket, the parenthesis stays as `(PR #<pr>)`. A summary line that leaves findings out says so on their axis: `Spec: 1 finding (1 more declared no defect)`.
+
+The `## Fact check` block goes after the summary line, always: one line per finding that needs a note, in the review's order. The note of `false` is the `path:line` of the branch that shows it; that of `before the branch`, the `path:line` at the merge-base; that of `no defect`, the finding's own words in quotes; that of `unmarked`, the mark that fits. When no finding needs a note, the block's only line is:
+
+```
+Every finding was checked against `<head>`, and none needs a note.
+```
+
+**The fact check is input for the fixer, not a verdict.** It carries no findings of its own and edits none: the fixer verifies each note before relying on it, and the outcome is the fixer's.
+
+**The maintainer reaches the fixer by editing the posted review comment**, keeping its first line as it is. That body is what [pending-review.sh](pending-review.sh) prints to the fixer, so a remark written there arrives in parallel mode too, when `jmb-sync` relaunches it.
 
 ## Fixes comment
 
-`jmb-implement-ticket` posts it on the same PR, right before returning it to ready. One entry per finding, in the review's order and under its same headings, so the two comments read side by side:
+`jmb-implement-ticket` posts it on the same PR, right before returning it to ready. One entry per finding of the two reports, those the fact check marks `no defect` included, in the review's order and under its same headings, so the two comments read side by side:
 
 ```
 ## Fixes after review
@@ -37,6 +51,7 @@ On the review of `<reviewed head>`: commits `<reviewed head>..<new head>` (<k>),
 
 - **<finding gist>** → `<sha>`. <what was done>
 - **<gist>** → no change: <argument>
+- **<gist>** → rebutted: <proof>
 - **<gist>** → out of scope (<#m | maintainer>): <why>
 
 ### Spec

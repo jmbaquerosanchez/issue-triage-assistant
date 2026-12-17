@@ -39,8 +39,8 @@ The spec goes to the file of *Path* in § Spec of `docs/agents/flow.md`. The flo
 - **No issue and no label.** The spec is not a ticket, and with *Label* of § Tickets it would enter the frontier of `jmb-implement-frontier`.
 - **With the section of *Analogies*** of § Spec, even if it is empty: that is where what a branch resolves by analogy with something already decided will go.
 - **If the file already has a spec**, ask before writing whether the new one extends it or replaces it.
-- **It stays uncommitted**: it reaches `main` through a branch and its PR, like any change.
-- `/jmb-to-tickets` receives it by its path, and the tickets cite its sections in their `Spec:` line.
+- **It reaches `main` through a PR of its own**, which `/jmb-to-spec` opens as soon as it writes the spec.
+- `/jmb-to-tickets` receives it by its path, only once it is on `main`, and the tickets cite its sections in their `Spec:` line.
 
 ## When a skill says "fetch the relevant ticket"
 
@@ -55,6 +55,9 @@ Used by `/jmb-wayfinder`. The **map** is a single issue with **child** issues as
 - **Blocking**: GitHub's **native issue dependencies**, the canonical, UI-visible representation. Add an edge with `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`, where `<blocker-db-id>` is the blocker's numeric **database id** (`gh api repos/<owner>/<repo>/issues/<n> --jq .id`, _not_ the `#number` or `node_id`). GitHub reports `issue_dependencies_summary.blocked_by` (open blockers only, the live gate). Where dependencies aren't available, fall back to a `Blocked by: #<n>, #<n>` line at the top of the child body. A ticket is unblocked when every blocker is closed.
 - **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to the map's sub-issues / task list), drop any with an open blocker (`issue_dependencies_summary.blocked_by > 0`, or an open issue in the `Blocked by` line) or an assignee; first in map order wins.
 - **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
-- **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+- **Post a draft resolution**: `gh issue comment <n> --body-file <file>`, which prints the comment's URL; its `<comment-id>` is the number after `#issuecomment-`.
+- **Find a draft resolution**: `gh api --paginate repos/<owner>/<repo>/issues/<n>/comments --jq '.[] | select(.body | startswith("> **Draft resolution**:")) | "\(.id) \(.html_url)"'` prints the `<comment-id>` and the URL of the ticket's draft resolution, and nothing if it has none.
+- **Edit a draft resolution**: reread it with `gh api repos/<owner>/<repo>/issues/comments/<comment-id> --jq .body`, then `gh api --method PATCH repos/<owner>/<repo>/issues/comments/<comment-id> -F body=@<file>`, to a new version or to its final text.
+- **Resolve**: `gh issue comment <n> --body "<answer>"`, or, for a ticket with a draft resolution, the edit of the draft to its final text; then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
 
 <!-- jmb-setup:end -->

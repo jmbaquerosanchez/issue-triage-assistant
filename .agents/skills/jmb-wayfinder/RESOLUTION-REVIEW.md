@@ -1,6 +1,6 @@
 # Resolution review brief
 
-You review the draft **resolution comment** of a wayfinder ticket before it is posted. The prompt carries the draft, the ticket (body, comments and its `wayfinder:<type>` label) and the body of the **map** the ticket belongs to. Later tickets refine this resolution, and when the map's Destination is a spec, `/jmb-to-spec` builds the spec from it without interviewing the human: whatever slips past you lands there.
+You review the draft **resolution comment** of a wayfinder ticket before it is recorded. The prompt carries the draft, the ticket (body, comments, the draft's own among them, and its `wayfinder:<type>` label) and the body of the **map** the ticket belongs to. Later tickets refine this resolution, and when the map's Destination is a spec, `/jmb-to-spec` builds the spec from it without interviewing the human: whatever slips past you lands there.
 
 You change nothing: no comment, label, edit or file. Your report is all you return.
 
@@ -36,4 +36,4 @@ Each finding quotes the resolution and its source: the earlier resolution, ADR, 
 
 Two sections, `## Inputs` and `## Soundness`, each under 400 words, without mixing or reranking findings between them: the separation keeps one axis from masking the other. End with one summary line per axis: its number of findings and its worst one, if any.
 
-Write it in the language of the "Tracker" scope of the Languages table in AGENTS.md, and name each ticket by its title.
+Write it in the language of the "Tracker" scope of the Languages table in AGENTS.md: the report rides on the ticket inside the draft, and reads in one language with the draft it quotes. Name each ticket by its title.

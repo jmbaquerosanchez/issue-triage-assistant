@@ -123,9 +123,9 @@ User invokes with a loose idea.
 User invokes with a map (URL or number). A ticket is **optional**: without one, you pick the next decision, not the user.
 
 1. Load the **map**: the low-res view, not every ticket body.
-2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: assign it to yourself before any work. With an empty frontier there is nothing to choose: go to step 6.
+2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: assign it to yourself before any work. With an empty frontier there is nothing to choose: go to step 6. A named ticket may carry a draft resolution (see [Confirm the resolution](#confirm-the-resolution)): look for one with "Find a draft resolution", from the tracker doc's "Wayfinding operations" section. If it has one, resume it rather than resolve it again: present the draft, with its report if it has one, say it comes from an earlier session, and act on the reply as that section says.
 3. Resolve it as the type its `wayfinder:<type>` label names (see [Ticket Types](#ticket-types)). Read the label, not just the body: the body never states the type. **Zoom as needed**: fetch the full body of any related or closed ticket on demand; call the Skill tool for whichever skills the `## Notes` block names. If in doubt, call the Skill tool twice, for "jmb-grilling" and "jmb-domain-modeling".
-4. Record the resolution: post the answer as a **resolution comment**, **close** the issue, and **append a context pointer** to the map's Decisions-so-far. A grilling or prototype ticket is recorded only once the human confirms its resolution, as [Confirm the resolution](#confirm-the-resolution) says. A research ticket is recorded when its PR opens and closes on the merge, as the Research bullet of [Ticket Types](#ticket-types) says.
+4. Record the resolution: post the answer as a **resolution comment**, **close** the issue, and **append a context pointer** to the map's Decisions-so-far. A grilling or prototype ticket already carries its resolution comment as a draft, and is recorded only once the human confirms it, as [Confirm the resolution](#confirm-the-resolution) says. A research ticket is recorded when its PR opens and closes on the merge, as the Research bullet of [Ticket Types](#ticket-types) says.
 5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
 6. Check the [hand-off to the spec](#hand-off-to-the-spec).
 
@@ -133,18 +133,39 @@ The user may run unblocked tickets in parallel, so expect other sessions to be e
 
 ### Confirm the resolution
 
-A grilling or prototype ticket is resolved with the human, so the human confirms its resolution before step 4 records it: later tickets refine it, and for a map whose Destination is a spec, `/jmb-to-spec` builds the spec from it without interviewing anyone. Present the resolution comment **exactly as it will be posted**, and act on the reply:
+A grilling or prototype ticket is resolved with the human, so the human confirms its resolution before step 4 records it: later tickets refine it, and for a map whose Destination is a spec, `/jmb-to-spec` builds the spec from it without interviewing anyone.
 
-- **Confirmed**: record it.
-- **Changes asked for**: edit it and present it again.
-- **A resolution review asked for**: run it (below) and show its report. The human picks the findings to fix; edit the resolution and present it again. They may ask for another review.
+Until then the resolution lives on the ticket as a **draft resolution**. The first time you present it, post it as the resolution comment, in this form:
+
+```markdown
+> **Draft resolution**: awaiting the maintainer's confirmation.
+
+<the resolution, exactly as it will be recorded>
+
+<details><summary>Resolution review</summary>
+
+<the report of the last resolution review>
+
+</details>
+```
+
+The first line is a fixed literal, in English whatever the tracker's language, because a later session finds the draft by it. The `<details>` block appears only once a resolution review has run, and each new review replaces its report. The ticket stays open and claimed, and the map and the other tickets wait for the recording.
+
+The draft is **one comment, edited in place**: every later version is an edit of it. It is the draft's only copy, so reread it before each edit, which keeps an edit the human made by hand on the tracker. The tracker doc's "Wayfinding operations" section says how to post it, find it, reread it and edit it.
+
+Present the draft in the chat in full, with the link to its comment, and act on the reply:
+
+- **Confirmed**: record it. Reread the comment and edit it to its final text: the resolution as the comment now holds it, without the first line or the `<details>` block. Then close the ticket and append the map's Decisions-so-far line, in that order.
+- **Changes asked for**: edit the draft and present it again.
+- **A resolution review asked for**: run it (below), put its report in the draft and show the report in full in the chat. The human picks the findings to fix; edit the resolution and present it again. They may ask for another review.
+- **Starting over asked for**: resolve the ticket again from step 3; its new draft replaces the old one in the same comment.
 
 **The resolution review** is one `general-purpose` subagent with a fresh context window, on your own model (no `model` override). Paste [RESOLUTION-REVIEW.md](RESOLUTION-REVIEW.md) whole into its prompt, since the subagent has no other way to see it, followed by the draft resolution, the ticket (body, comments and `wayfinder:<type>` label) and the map's body. It reads the rest by itself and changes nothing.
 
-Its report goes to the chat only. Nothing about the review reaches the tracker, and the resolution comment carries no "reviewed" line: the findings quote a draft that is never published. When the human keeps a refinement of an earlier decision against a finding, the resolution states it as a refinement.
+Its report rides in the draft and leaves it when the resolution is recorded: the recorded comment carries no "reviewed" line, since the findings quote versions it no longer shows. Earlier versions stay in the tracker's edit history, where it keeps one, as a by-product: no skill reads it or relies on it. When the human keeps a refinement of an earlier decision against a finding, the resolution states it as a refinement.
 
 ### Hand off to the spec
 
 Only for a map whose Destination is a spec. The map is **finished** when every child ticket is closed and **Not yet specified** is empty: the way is clear, and the next step is `/jmb-to-spec <map>`, which builds the spec from the map's tickets. It is user-invoked, so you can't call it: tell the user to run it, with the map's number.
 
-If **Not yet specified** is empty and the only open tickets are research tickets whose PRs are open, tell the user to run it once those PRs merge, naming the tickets by title. Any other open ticket means the map isn't finished, and the hand-off waits for it: one that is blocked, one claimed by another session, or a research ticket whose PR hasn't opened yet. If you came with nothing to choose, tell the user what the map waits on: its open tickets, by title, and the fog left in **Not yet specified**.
+If **Not yet specified** is empty and the only open tickets are research tickets whose PRs are open, tell the user to run it once those PRs merge, naming the tickets by title. Any other open ticket means the map isn't finished, and the hand-off waits for it: one that is blocked, one that is claimed, or a research ticket whose PR hasn't opened yet. If you came with nothing to choose, tell the user what the map waits on: its open tickets, by title, and the fog left in **Not yet specified**. Look for a draft resolution on each claimed ticket, as step 2 does: name one with a draft as a draft awaiting confirmation, which the user resumes by naming it, and one without as claimed by another session.
