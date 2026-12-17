@@ -28,7 +28,7 @@ That session lands its reports one after another, in its own checkout: one check
 
 1. From `main`, `git checkout -b <n>-<slug>` for the research ticket `<n>`, or `docs-<slug>` without a ticket, in its own Bash call.
 2. `git add` by name the report (its folder, when it has scripts) and the earlier report it supersedes; commit with the why.
-3. `git push -u origin HEAD` and `gh pr create --draft`, titled `docs: <what it answers> (#<n>)` with `Closes #<n>` in the body; without a ticket, the title ends at the gist and the body closes nothing.
+3. `git push -u origin HEAD` and `gh pr create --draft`, titled `docs: <what it answers>`, with `Closes #<n>` in the body; without a ticket, the body closes nothing.
 4. `git checkout main`, ready for the next report.
 
 Once every report has its PR, `gh pr checks <pr> --watch` on each: green, `gh pr ready <pr>`; red, fix it on its branch and return to `main`. `jmb-review-pr` runs only at the human's request, and the fixes it asks for are made in an ordinary session, not with `jmb-implement-ticket`. Done when every report has a ready PR with green CI and you are back on `main`.
